@@ -73,18 +73,33 @@ describe('CLI Integration Tests', () => {
     }).toThrow();
   });
 
-  test('should use default output filename when not specified', () => {
+  test('should create output in scanned directory by default', () => {
     const cliPath = path.join(__dirname, '..', 'dist', 'index.js');
     const defaultOutput = path.join(TEST_DIR, 'file-list.csv');
 
-    // Change to test directory and run CLI
-    execSync(`node "${cliPath}" .`, {
-      cwd: TEST_DIR
+    // Run CLI without -o option - should create file in the scanned directory
+    execSync(`node "${cliPath}" "${TEST_DIR}"`, {
+      cwd: path.join(__dirname, '..')
     });
 
     expect(fs.existsSync(defaultOutput)).toBe(true);
 
     // Clean up
     fs.unlinkSync(defaultOutput);
+  });
+
+  test('should allow custom output path to override default', () => {
+    const cliPath = path.join(__dirname, '..', 'dist', 'index.js');
+    const customOutput = path.join(__dirname, 'custom-output.csv');
+
+    // Run CLI with -o option to specify custom location
+    execSync(`node "${cliPath}" "${TEST_DIR}" -o "${customOutput}"`, {
+      cwd: path.join(__dirname, '..')
+    });
+
+    expect(fs.existsSync(customOutput)).toBe(true);
+
+    // Clean up
+    fs.unlinkSync(customOutput);
   });
 });

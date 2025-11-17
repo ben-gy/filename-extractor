@@ -38,23 +38,31 @@ npm install
 filename-extractor <directory> [options]
 ```
 
-**Options:**
+**Arguments:**
 - `<directory>` - Directory to scan (required)
-- `-o, --output <path>` - Output CSV file path (default: `file-list.csv`)
+
+**Options:**
+- `-o, --output <path>` - Output CSV file path (default: `file-list.csv` in the scanned directory)
 - `-V, --version` - Output version number
 - `-h, --help` - Display help information
 
 ### Examples
 
 ```bash
-# Scan current directory (output: file-list.csv)
+# Scan current directory (creates ./file-list.csv)
 npm run dev -- .
 
-# Scan specific directory with custom output location
+# Scan Documents folder (creates ~/Documents/file-list.csv)
+npm run dev -- ~/Documents
+
+# Scan with custom output location
 npm run dev -- ~/Documents -o ~/reports/documents.csv
 
 # After building, run the compiled version
-npm start -- /path/to/directory -o output.csv
+npm start -- /path/to/directory
+
+# Specify custom output location
+npm start -- /path/to/directory -o /custom/path/output.csv
 ```
 
 ## Output Format

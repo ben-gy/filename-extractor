@@ -57,6 +57,8 @@ tests/
 - Uses Commander.js for argument parsing and command-line interface
 - Validates directory existence and permissions before scanning
 - Accepts required `<directory>` argument and optional `-o/--output` flag
+- **Default output location**: CSV file is created in the scanned directory (not current working directory)
+- Users can override the default location with `-o` flag
 - Entry point has shebang (`#!/usr/bin/env node`) for CLI execution
 
 **fileScanner.ts (File Traversal)**
@@ -91,15 +93,16 @@ tests/
 - File extensions include the dot (e.g., `.ts` not `ts`)
 - Symbolic links are not followed (uses `isFile()` and `isDirectory()` checks)
 - Hidden files and folders are included in the scan
-- CSV files are generated at the specified output path (default: `file-list.csv` in current working directory)
+- **CSV files are generated in the scanned directory by default** (e.g., scanning `/path/to/dir` creates `/path/to/dir/file-list.csv`)
+- Users can specify a custom output location with the `-o` flag
 
 ## Testing Strategy
 
-The project has comprehensive test coverage with 18 tests across 3 test suites:
+The project has comprehensive test coverage with 19 tests across 3 test suites:
 
 - **Unit tests** for `fileScanner.ts`: Test directory scanning, file info extraction, edge cases
 - **Unit tests** for `csvGenerator.ts`: Test CSV generation, special characters, empty data
-- **Integration tests**: Test CLI end-to-end with real file system operations
+- **Integration tests**: Test CLI end-to-end with real file system operations, including default output location behavior
 
 All tests use Jest with ts-jest preset. Test fixtures are created/destroyed in beforeAll/afterAll hooks.
 

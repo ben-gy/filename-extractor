@@ -13,8 +13,8 @@ program
   .description('CLI tool to extract file information from directories and generate CSV reports')
   .version('1.0.0')
   .argument('<directory>', 'Directory to scan')
-  .option('-o, --output <path>', 'Output CSV file path', 'file-list.csv')
-  .action(async (directory: string, options: { output: string }) => {
+  .option('-o, --output <path>', 'Output CSV file path (default: file-list.csv in the scanned directory)')
+  .action(async (directory: string, options: { output?: string }) => {
     try {
       // Resolve the directory path
       const targetDir = path.resolve(directory);
@@ -43,8 +43,10 @@ program
         return;
       }
 
-      // Generate CSV
-      const outputPath = path.resolve(options.output);
+      // Generate CSV - default to target directory if no output specified
+      const outputPath = options.output
+        ? path.resolve(options.output)
+        : path.join(targetDir, 'file-list.csv');
       await generateCSV(fileInfoList, outputPath);
 
     } catch (error) {
