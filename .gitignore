@@ -1,0 +1,26 @@
+node_modules/
+dist/
+*.csv
+*.log
+.DS_Store
+.env
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Test fixtures
+tests/test-fixtures/
+tests/integration-fixtures/
+tests/test-output.csv
+tests/integration-output.csv
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db

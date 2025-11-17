@@ -1,0 +1,55 @@
+{
+  "name": "filename-extractor",
+  "version": "1.0.0",
+  "description": "A lightweight CLI tool to recursively scan directories and generate CSV reports containing file metadata",
+  "main": "dist/index.js",
+  "bin": {
+    "filename-extractor": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "start": "node dist/index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/filename-extractor.git"
+  },
+  "keywords": [
+    "cli",
+    "file",
+    "extractor",
+    "csv",
+    "directory",
+    "scan",
+    "metadata",
+    "filesystem",
+    "recursive"
+  ],
+  "author": "Ben Richardson",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/filename-extractor/issues"
+  },
+  "homepage": "https://github.com/yourusername/filename-extractor#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "commander": "^11.1.0",
+    "csv-writer": "^1.6.0"
+  },
+  "devDependencies": {
+    "@jest/globals": "^30.2.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.10.0",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
